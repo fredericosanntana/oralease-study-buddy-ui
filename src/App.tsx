@@ -13,6 +13,7 @@ import ExamSetup from "./pages/ExamSetup";
 import OralExam from "./pages/OralExam";
 import ExamResults from "./pages/ExamResults";
 import UploadNotes from "./pages/UploadNotes";
+import DailyIntent from "./pages/DailyIntent";
 
 const queryClient = new QueryClient();
 
@@ -72,6 +73,14 @@ const App = () => (
                   <UploadNotes />
                 </ProtectedRoute>
               } 
+            />
+            <Route
+              path="/daily-intent"
+              element={
+                <ProtectedRoute>
+                  <DailyIntent />
+                </ProtectedRoute>
+              }
             />
             <Route path="*" element={<NotFound />} />
           </Routes>
