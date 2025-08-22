@@ -1,9 +1,11 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
+import { SubscriptionProvider } from "@/contexts/SubscriptionContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Navbar } from "@/components/Navbar";
 import Home from "./pages/Home";
@@ -13,13 +15,17 @@ import ExamSetup from "./pages/ExamSetup";
 import OralExam from "./pages/OralExam";
 import ExamResults from "./pages/ExamResults";
 import UploadNotes from "./pages/UploadNotes";
+
 import DailyIntent from "./pages/DailyIntent";
+import PerformanceDashboard from "./pages/PerformanceDashboard";
+import Subscription from "./pages/Subscription";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
+
       <TooltipProvider>
         <Toaster />
         <Sonner />
